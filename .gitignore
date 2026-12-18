@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 actions_log.jsonl
+.env
+.venv/
+.DS_Store
