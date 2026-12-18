@@ -61,6 +61,16 @@ class FaqTest(ServiceTest):
             with self.subTest(query=query):
                 self.refused("invalid_request", "search_faqs", "ST001", "teen", query=query)
 
+    def test_a_query_with_nothing_to_search_for_asks_for_a_topic(self):
+        # Every word here is filler, so there is no topic to match on. Saying so
+        # is better than an empty list the model would read as "no such FAQ".
+        for query in ("how do I", "what about it?", "???"):
+            with self.subTest(query=query):
+                error = self.refused(
+                    "needs_clarification", "search_faqs", "ST001", "teen", query=query
+                )
+                self.assertIn("search", error["message"].lower())
+
     def test_an_faq_result_carries_no_staff_field(self):
         results = self.ok("search_faqs", "ST001", "teen", query="mentor session")["results"]
         self.assertEqual(

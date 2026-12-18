@@ -23,6 +23,11 @@ def _tokens(text):
     return [token for token in cleaned.split() if token not in STOPWORDS and len(token) > 1]
 
 
+def has_content(query):
+    """False for a query made only of filler, which cannot be searched for."""
+    return bool(_tokens(query))
+
+
 def _same_word(left, right):
     """'session' matches 'sessions', 'pause' matches 'paused'."""
     if left == right:

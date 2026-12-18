@@ -113,6 +113,11 @@ def get_progress(store, caller, args):
 
 def search_faqs(store, caller, args):
     query = _require_text(args, "query")
+    if not faq.has_content(query):
+        raise errors.needs_clarification(
+            f"{query!r} has nothing to search for. Ask what the caller wants to know "
+            "about the programme, for example session length, refunds or rescheduling."
+        )
     rows = faq.search(store.faqs, query, allow_internal=(caller.role == "coach"))
     return {"results": [shapes.faq(row) for row in rows]}
 

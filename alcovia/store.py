@@ -7,21 +7,8 @@ back and empties the log, which is what POST /reset does.
 
 import json
 import os
-from datetime import datetime
 
 from . import normalize
-
-DATA_FILES = (
-    "students",
-    "parents",
-    "coaches",
-    "roadmaps",
-    "sessions",
-    "progress_logs",
-    "faqs",
-    "meta",
-)
-
 
 class Store:
     def __init__(self, data_dir, log_path):
