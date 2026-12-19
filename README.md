@@ -14,7 +14,8 @@ python3 -m unittest discover -s tests -t .            # tests
 
 `POST /tools/<name>` with `{"caller_id", "role", "args"}` returns
 `{"ok": true, "data": {...}}` or `{"ok": false, "error": {"code", "message"}}`.
-Codes: `not_found`, `forbidden`, `invalid_request`.
+Codes: `not_found`, `forbidden`, `invalid_request`, `needs_clarification` when a
+faq search has no topic to search for.
 
 `GET /tools` returns the eight tools with descriptions and JSON schemas.
 `POST /reset` restores the data and empties the log. The three action tools
